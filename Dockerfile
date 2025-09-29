@@ -46,7 +46,8 @@ RUN \
     uuid-runtime \
     rsync \
     strace \
-    sysstat && \
+    sysstat \
+    tini && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* && \
     rm -rf /usr/share/man && \
@@ -57,16 +58,14 @@ RUN \
     echo en_US.UTF-8 UTF-8 >> /etc/locale.gen && \
     locale-gen en_US.UTF-8
 
-COPY files/dumb-init_1.2.5-3_amd64.deb /root/dumb-init_1.2.5-3_amd64.deb
-RUN apt install -y /root/dumb-init_1.2.5-3_amd64.deb
-
 # add user to sudoers after sudo is installed
 RUN groupadd --gid $GID -o $UNAME
 RUN useradd --home-dir /home/$UNAME --uid $UID --gid $GID --shell /bin/bash $UNAME && \
 	echo "$UNAME ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
 
-ENTRYPOINT ["/usr/bin/dumb-init"]
+# tini runs in single child mode by default, -g sets group mode
+ENTRYPOINT ["/usr/bin/tini -g"]
 
 CMD ["/bin/bash"]
 
