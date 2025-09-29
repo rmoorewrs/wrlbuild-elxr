@@ -65,7 +65,7 @@ RUN useradd --home-dir /home/$UNAME --uid $UID --gid $GID --shell /bin/bash $UNA
 
 
 # tini runs in single child mode by default, -g sets group mode
-ENTRYPOINT ["/usr/bin/tini -g"]
+ENTRYPOINT ["/usr/bin/tini","-g"]
 
 CMD ["/bin/bash"]
 
