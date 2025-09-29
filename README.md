@@ -1,6 +1,6 @@
 # wrlbuild-elxr
 
-This dockerfile builds an image capable of building Wind River Linux LTS on any docker-enabled host, based on Debian 12 container base image.
+This dockerfile builds an image capable of building Wind River Linux LTS on any docker-enabled host, based on eLxr Aria container base image.
 
 ## Requirements
 You must have docker installed and be able to run it without root privelege. i.e. you should be a member of the 'docker' group and be able to run the following without `sudo`
